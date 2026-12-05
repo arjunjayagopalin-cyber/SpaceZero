@@ -1,0 +1,7 @@
+.build/
+dist/
+SpaceZeroHTTP/
+.DS_Store
+*.xcuserstate
+Snapshots/*
+!Snapshots/overview.png

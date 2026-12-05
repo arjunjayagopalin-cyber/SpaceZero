@@ -1,0 +1,801 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpaceZero — Overview</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#2E90FA',
+        'mint-accent': '#2EE6A6',
+        'preliminary-violet': '#9E8CFC',
+        'light-primary': '#005CAB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0075D7',
+        'light-on-primary-container': '#FEFCFF',
+        'light-secondary': '#006C4B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#4EFBB9',
+        'light-on-secondary-container': '#00714E',
+        'light-tertiary': '#904900',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B45D00',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9FF',
+        'light-on-background': '#171B27',
+        'light-surface': '#FAF9FF',
+        'light-surface-dim': '#D6D9EA',
+        'light-surface-bright': '#FAF9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FF',
+        'light-surface-container': '#E9EDFE',
+        'light-surface-container-high': '#E4E8F8',
+        'light-surface-container-highest': '#DEE2F2',
+        'light-on-surface': '#171B27',
+        'light-surface-variant': '#DCE2F1',
+        'light-on-surface-variant': '#404753',
+        'light-outline': '#717784',
+        'light-outline-variant': '#C0C7D5',
+        'light-inverse-surface': '#2B303C',
+        'light-inverse-on-surface': '#EDF0FF',
+        'light-inverse-primary': '#A6C8FF',
+        'dark-primary': '#A6C8FF',
+        'dark-on-primary': '#00315F',
+        'dark-primary-container': '#3192FC',
+        'dark-on-primary-container': '#002851',
+        'dark-secondary': '#46F5B4',
+        'dark-on-secondary': '#003825',
+        'dark-secondary-container': '#04D899',
+        'dark-on-secondary-container': '#00583C',
+        'dark-tertiary': '#FFB782',
+        'dark-on-tertiary': '#4F2500',
+        'dark-tertiary-container': '#DE7403',
+        'dark-on-tertiary-container': '#431F00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0E131E',
+        'dark-on-background': '#DEE2F2',
+        'dark-surface': '#0E131E',
+        'dark-surface-dim': '#0E131E',
+        'dark-surface-bright': '#343946',
+        'dark-surface-container-lowest': '#090E19',
+        'dark-surface-container-low': '#171B27',
+        'dark-surface-container': '#1B1F2B',
+        'dark-surface-container-high': '#252A36',
+        'dark-surface-container-highest': '#303541',
+        'dark-on-surface': '#DEE2F2',
+        'dark-surface-variant': '#404753',
+        'dark-on-surface-variant': '#C0C7D5',
+        'dark-outline': '#8A919E',
+        'dark-outline-variant': '#404753',
+        'dark-inverse-surface': '#DEE2F2',
+        'dark-inverse-on-surface': '#2B303C',
+        'dark-inverse-primary': '#005FB0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Exo 2"', 'sans-serif'],
+        'headline': ['"Exo 2"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Chivo Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500&amp;family=Commissioner:wght@400;500;600&amp;family=Exo+2:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-dark-surface-container-lowest text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+
+  <div class="min-h-[1024px] flex bg-dark-surface-container-lowest text-dark-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Collapsible Liquid Glass Sidebar (macOS NavigationSplitView) -->
+    <aside id="sidebar" aria-label="Primary navigation" class="w-56 shrink-0 min-h-[1024px] bg-dark-surface-container-low/75 backdrop-blur-xl border-r border-dark-outline-variant/40 flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- macOS Window Controls & Brand -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm" aria-hidden="true">
+              <span class="w-3 h-3 rounded-full bg-dark-error/80"></span>
+              <span class="w-3 h-3 rounded-full bg-dark-tertiary/80"></span>
+              <span class="w-3 h-3 rounded-full bg-dark-secondary/80"></span>
+            </div>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant">v2.4 · macOS</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm px-gutter-xs">
+            <div class="w-8 h-8 rounded bg-dark-primary-container/20 border border-dark-primary/40 flex items-center justify-center text-dark-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true" data-original-icon="orbital">circle</span>
+            </div>
+            <div>
+              <div class="font-headline text-title-md text-dark-on-surface tracking-tight">SpaceZero</div>
+              <div class="font-body text-body-sm text-dark-on-surface-variant">Space Intelligence</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Groups -->
+        <nav class="flex flex-col gap-gutter-md">
+          <!-- Group: Command -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="px-gutter-sm font-label text-label-sm text-dark-on-surface-variant uppercase">Command</div>
+            <a href="#overview" aria-current="page" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded bg-dark-primary-container/20 border border-dark-primary/30 text-dark-primary">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">space_dashboard</span>
+                <span class="font-label text-label-lg">Overview</span>
+              </span>
+              <kbd class="font-mono text-mono-sm text-dark-primary/80">⌘1</kbd>
+            </a>
+            <a href="#live-feed" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container-high/60 hover:text-dark-on-surface transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">rss_feed</span>
+                <span class="font-label text-label-lg">Live Feed</span>
+              </span>
+              <kbd class="font-mono text-mono-sm text-dark-outline">⌘2</kbd>
+            </a>
+            <a href="#alerts" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container-high/60 hover:text-dark-on-surface transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+                <span class="font-label text-label-lg">Alerts</span>
+              </span>
+              <!-- COMPONENT: badge-numeric -->
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs rounded-full bg-dark-primary-container text-dark-on-primary-container tabular-nums">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">3</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- Group: Domains -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="px-gutter-sm font-label text-label-sm text-dark-on-surface-variant uppercase">Domains</div>
+            <a href="#black-holes" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container-high/60 hover:text-dark-on-surface transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">blur_circular</span>
+                <span class="font-label text-label-lg">Black Holes</span>
+              </span>
+              <kbd class="font-mono text-mono-sm text-dark-outline">⌘4</kbd>
+            </a>
+            <a href="#space-threats" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container-high/60 hover:text-dark-on-surface transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">flare</span>
+                <span class="font-label text-label-lg">Space Threats</span>
+              </span>
+              <kbd class="font-mono text-mono-sm text-dark-outline">⌘5</kbd>
+            </a>
+            <a href="#missions" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container-high/60 hover:text-dark-on-surface transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">rocket_launch</span>
+                <span class="font-label text-label-lg">Missions</span>
+              </span>
+              <kbd class="font-mono text-mono-sm text-dark-outline">⌘6</kbd>
+            </a>
+            <a href="#research" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container-high/60 hover:text-dark-on-surface transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">biotech</span>
+                <span class="font-label text-label-lg">Research</span>
+              </span>
+              <kbd class="font-mono text-mono-sm text-dark-outline">⌘7</kbd>
+            </a>
+          </div>
+
+          <!-- Group: Personal & System -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="px-gutter-sm font-label text-label-sm text-dark-on-surface-variant uppercase">Personal &amp; System</div>
+            <a href="#watchlist" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container-high/60 hover:text-dark-on-surface transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark</span>
+                <span class="font-label text-label-lg">Watchlist</span>
+              </span>
+              <kbd class="font-mono text-mono-sm text-dark-outline">⌘8</kbd>
+            </a>
+            <a href="#sources" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container-high/60 hover:text-dark-on-surface transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">sensors</span>
+                <span class="font-label text-label-lg">Sources</span>
+              </span>
+              <kbd class="font-mono text-mono-sm text-dark-outline">⌘9</kbd>
+            </a>
+            <a href="#archive" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-dark-on-surface-variant hover:bg-dark-surface-container-high/60 hover:text-dark-on-surface transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+                <span class="font-label text-label-lg">Archive &amp; Settings</span>
+              </span>
+              <kbd class="font-mono text-mono-sm text-dark-outline">⌘0</kbd>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Telemetry Status -->
+      <div class="rounded bg-dark-surface-container/70 border border-dark-outline-variant/40 p-gutter-sm flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="flex items-center gap-gutter-sm">
+            <!-- COMPONENT: badge-dot -->
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Telemetry nominal" class="inline-block w-2 h-2 rounded-full bg-dark-secondary"></span>
+            <span class="font-label text-label-sm text-dark-on-surface">12 Feeds Nominal</span>
+          </span>
+        </div>
+        <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">Sync 2026-12-05 07:50 UTC</span>
+      </div>
+    </aside>
+
+    <!-- Main Content + Unified Toolbar -->
+    <div class="flex-1 flex flex-col min-w-0 bg-dark-background">
+
+      <!-- Unified macOS Toolbar -->
+      <header class="sticky top-0 z-20 bg-dark-surface-container-low/75 backdrop-blur-xl border-b border-dark-outline-variant/40 px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <h1 class="font-headline text-headline-md text-dark-on-surface">Overview</h1>
+          <span class="font-body text-body-sm text-dark-on-surface-variant hidden sm:inline">Global Space Intelligence</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-64 lg:w-72 rounded bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline-variant/60 px-gutter-sm py-gutter-xs focus-within:border-dark-primary">
+            <span class="material-symbols-outlined text-title-md text-dark-on-surface-variant mr-gutter-sm" aria-hidden="true">search</span>
+            <input id="global-search" type="search" aria-label="Search SpaceZero objects and missions" placeholder="Search objects, missions..." class="w-full bg-transparent border-0 p-0 font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:ring-0">
+            <kbd class="ml-gutter-sm px-gutter-xs py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant/50 font-mono text-mono-sm text-dark-on-surface-variant">⌘K</kbd>
+          </form>
+
+          <!-- Epistemic Filter Segmented Control -->
+          <div role="group" aria-label="Epistemic status filter" class="inline-flex items-center rounded bg-dark-surface-container p-gutter-xs border border-dark-outline-variant/40">
+            <button id="filter-all" type="button" aria-pressed="true" class="px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm transition-colors duration-state-change">
+              All Data
+            </button>
+            <button id="filter-confirmed" type="button" aria-pressed="false" class="px-gutter-sm py-gutter-xs rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change">
+              Confirmed Only
+            </button>
+          </div>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="toggle-inspector" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle inspector panel" aria-expanded="true" class="inline-flex items-center justify-center w-9 h-9 rounded bg-dark-surface-container-high/70 backdrop-blur-md border border-dark-outline-variant/60 text-dark-on-surface hover:bg-dark-surface-container-highest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Body: Main Canvas + Optional Right Inspector -->
+      <div class="flex-1 flex min-w-0">
+
+        <!-- Main Intelligence Canvas -->
+        <main class="flex-1 min-w-0 p-gutter-lg flex flex-col gap-gutter-lg">
+
+          <!-- Top Telemetry Strip (3-Column Bento Row) -->
+          <section aria-label="Key telemetry metrics" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+
+            <!-- Metric 1: Solar & Geomagnetic Activity -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline-variant/50 p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">NOAA SWPC</p>
+                  <!-- COMPONENT: badge-confirmed -->
+                  <span data-component-id="badge-confirmed" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-secondary/15 border border-dark-secondary/40 text-dark-secondary shrink-0">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Confirmed</span>
+                  </span>
+                </div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Solar Kp Index</h2>
+              </header>
+              <div class="flex items-baseline justify-between gap-gutter-sm pt-gutter-xs">
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-dark-on-surface tabular-nums">3.33 Kp</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-secondary">Quiet · 418 km/s</span>
+              </div>
+            </article>
+
+            <!-- Metric 2: Closest Near-Earth Pass -->
+            <article data-epistemic="predicted" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline-variant/50 p-gutter-md flex flex-col justify-between gap-gutter-sm transition-opacity duration-state-change">
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">NASA CNEOS · 2024 YR4</p>
+                  <!-- COMPONENT: badge-predicted -->
+                  <span data-component-id="badge-predicted" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-tertiary/15 border border-dark-tertiary/40 text-dark-tertiary shrink-0">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">query_stats</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Predicted</span>
+                  </span>
+                </div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Closest NEO Pass (30d)</h2>
+              </header>
+              <div class="flex items-baseline justify-between gap-gutter-sm pt-gutter-xs">
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-dark-on-surface tabular-nums">0.0055 AU</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">2.14 LD · Zero risk</span>
+              </div>
+            </article>
+
+            <!-- Metric 3: Next Active Launch -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline-variant/50 p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">NASA · Kennedy LC-39B</p>
+                  <span data-component-id="badge-confirmed" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-secondary/15 border border-dark-secondary/40 text-dark-secondary shrink-0">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Confirmed</span>
+                  </span>
+                </div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Artemis III / SLS</h2>
+              </header>
+              <div class="flex items-baseline justify-between gap-gutter-sm pt-gutter-xs">
+                <span id="launch-countdown" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-dark-primary tabular-nums">T-14d 06:42:18</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">NET Dec 19</span>
+              </div>
+            </article>
+
+          </section>
+
+          <!-- Primary Interactive Visualization: Near-Earth & Deep-Space Activity -->
+          <section aria-label="Orbital and deep-space activity chart" class="rounded-lg bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline-variant/50 p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-md text-dark-on-surface">Near-Earth &amp; Deep-Space Detections (14-Day Window)</h2>
+                <p class="font-body text-body-sm text-dark-on-surface-variant">
+                  Daily astrometric confirmations (MPC/CNEOS) compared against ephemeris projections and preliminary transient candidates.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-dark-on-surface">
+                  <span class="w-4 h-0.5 bg-electric-blue inline-block"></span>
+                  Confirmed
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-dark-tertiary">
+                  <span class="w-4 h-0.5 border-t-2 border-dashed border-dark-tertiary inline-block"></span>
+                  Predicted
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-preliminary-violet">
+                  <span class="w-2 h-2 rounded-full bg-preliminary-violet inline-block"></span>
+                  Preliminary
+                </span>
+              </div>
+            </div>
+
+            <!-- Interactive SVG Scientific Chart -->
+            <div class="relative w-full">
+              <svg id="activity-chart" viewBox="0 0 840 230" class="w-full h-auto overflow-visible" role="img" aria-label="14-day chart of confirmed observations, predicted approaches, and preliminary findings">
+                <!-- Horizontal Gridlines -->
+                <g class="stroke-dark-outline-variant/30" stroke-width="1">
+                  <line x1="44" y1="20" x2="820" y2="20"></line>
+                  <line x1="44" y1="68" x2="820" y2="68"></line>
+                  <line x1="44" y1="116" x2="820" y2="116"></line>
+                  <line x1="44" y1="164" x2="820" y2="164"></line>
+                  <line x1="44" y1="196" x2="820" y2="196"></line>
+                </g>
+
+                <!-- Y-Axis Labels -->
+                <g class="fill-dark-on-surface-variant font-mono text-mono-sm" text-anchor="end">
+                  <text x="36" y="24">40</text>
+                  <text x="36" y="72">30</text>
+                  <text x="36" y="120">20</text>
+                  <text x="36" y="168">10</text>
+                  <text x="36" y="200">0</text>
+                </g>
+
+                <!-- Prediction Confidence Band -->
+                <polygon id="chart-confidence-band" points="44,128 104,116 164,124 224,104 284,112 344,96 404,100 464,88 524,94 584,78 644,82 704,68 764,74 820,62 820,104 764,112 704,108 644,120 584,116 524,132 464,126 404,138 344,134 284,148 224,142 164,158 104,152 44,162" fill="#FFB782" fill-opacity="0.10"></polygon>
+
+                <!-- Predicted Orbital Passes (Dashed Amber) -->
+                <polyline id="chart-predicted-line" fill="none" stroke="#FFB782" stroke-width="2" stroke-dasharray="6 4" points="44,145 104,134 164,141 224,123 284,130 344,115 404,119 464,107 524,113 584,97 644,101 704,88 764,93 820,83"></polyline>
+
+                <!-- Confirmed Observations (Solid Electric Blue) -->
+                <polyline fill="none" stroke="#2E90FA" stroke-width="2.5" points="44,154 104,138 164,126 224,134 284,110 344,98 404,106 464,84 524,78 584,92 644,68 704,74 764,58 820,64"></polyline>
+
+                <!-- Preliminary Findings (Violet Markers) -->
+                <g id="chart-preliminary-dots" fill="#9E8CFC">
+                  <circle cx="164" cy="148" r="4"></circle>
+                  <circle cx="344" cy="136" r="4"></circle>
+                  <circle cx="524" cy="128" r="4"></circle>
+                  <circle cx="644" cy="114" r="4"></circle>
+                  <circle cx="764" cy="108" r="4"></circle>
+                  <circle cx="820" cy="102" r="4"></circle>
+                </g>
+
+                <!-- Hover Crosshair -->
+                <line id="chart-crosshair" x1="584" y1="20" x2="584" y2="196" stroke="#A6C8FF" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"></line>
+                <circle id="chart-active-dot" cx="584" cy="92" r="5" fill="#2E90FA" stroke="#0E131E" stroke-width="2"></circle>
+
+                <!-- X-Axis Dates -->
+                <g class="fill-dark-on-surface-variant font-mono text-mono-sm" text-anchor="middle">
+                  <text x="44" y="218">Nov 22</text>
+                  <text x="224" y="218">Nov 25</text>
+                  <text x="404" y="218">Nov 28</text>
+                  <text x="584" y="218">Dec 01</text>
+                  <text x="764" y="218">Dec 04</text>
+                </g>
+              </svg>
+
+              <!-- Interactive Readout Pill -->
+              <div id="chart-readout" class="mt-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-dark-surface-container-low/80 border border-dark-outline-variant/40">
+                <span class="font-mono text-mono-sm text-dark-on-surface tabular-nums">Selected: <strong class="text-dark-primary">2026-12-01 UTC</strong></span>
+                <div class="flex items-center gap-gutter-md font-mono text-mono-sm tabular-nums">
+                  <span class="text-dark-primary">Confirmed: 26</span>
+                  <span class="text-dark-tertiary">Predicted: 25</span>
+                  <span class="text-preliminary-violet">Preliminary: 0</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Lower 2-Column Intelligence Grid -->
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-gutter-md items-start">
+
+            <!-- Left: Priority Intelligence & Discoveries -->
+            <section aria-label="Priority intelligence and discoveries" class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-md text-dark-on-surface">Priority Intelligence</h2>
+                <span class="font-body text-body-sm text-dark-on-surface-variant">Click any item to inspect</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm" id="intelligence-feed">
+                <!-- Feed Item 1 -->
+                <div role="button" tabindex="0" data-object-key="sgr-a" data-epistemic="confirmed" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="feed-item rounded-lg bg-dark-surface-container/80 backdrop-blur-md border border-dark-primary/50 p-gutter-md flex flex-col gap-gutter-xs hover:border-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change cursor-pointer">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Sagittarius A* Magnetic Field Polarization</h3>
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-secondary/15 border border-dark-secondary/40 text-dark-secondary font-label text-label-sm shrink-0">Confirmed</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                    Event Horizon Telescope 230 GHz VLBI confirms ordered spiral magnetic structure around event horizon.
+                  </p>
+                  <div class="flex items-center justify-between font-mono text-mono-sm text-dark-on-surface-variant pt-gutter-xs">
+                    <span>EHT Collaboration · Black Holes</span>
+                    <span>06:14 UTC</span>
+                  </div>
+                </div>
+
+                <!-- Feed Item 2 -->
+                <div role="button" tabindex="0" data-object-key="apophis" data-epistemic="predicted" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="feed-item rounded-lg bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline-variant/50 p-gutter-md flex flex-col gap-gutter-xs hover:border-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change cursor-pointer">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">99942 Apophis Ephemeris Refinement</h3>
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-tertiary/15 border border-dark-tertiary/40 text-dark-tertiary font-label text-label-sm shrink-0">Predicted</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                    JPL Solution #218 narrows 2029-04-13 geocentric flyby uncertainty to ±1.4 km at 38,012 km altitude.
+                  </p>
+                  <div class="flex items-center justify-between font-mono text-mono-sm text-dark-on-surface-variant pt-gutter-xs">
+                    <span>NASA CNEOS · Space Threats</span>
+                    <span>04:32 UTC</span>
+                  </div>
+                </div>
+
+                <!-- Feed Item 3 -->
+                <div role="button" tabindex="0" data-object-key="k2-18b" data-epistemic="preliminary" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="feed-item rounded-lg bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline-variant/50 p-gutter-md flex flex-col gap-gutter-xs hover:border-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change cursor-pointer">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">K2-18b Atmospheric Spectral Follow-Up</h3>
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-preliminary-violet/15 border border-preliminary-violet/40 text-preliminary-violet font-label text-label-sm shrink-0">Preliminary</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                    Preprint analysis of JWST MIRI transmission spectra awaits independent peer-review verification.
+                  </p>
+                  <div class="flex items-center justify-between font-mono text-mono-sm text-dark-on-surface-variant pt-gutter-xs">
+                    <span>arXiv astro-ph · Research</span>
+                    <span>01:50 UTC</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Right: Watchlist Telemetry Snapshot -->
+            <section aria-label="Watchlist telemetry snapshot" class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-md text-dark-on-surface">Watchlist Snapshot</h2>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant">4 Monitored</span>
+              </div>
+
+              <!-- COMPONENT: table-standard -->
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-lg bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline-variant/50">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-dark-outline-variant/50 bg-dark-surface-container-low/70">
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-dark-on-surface-variant">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Object</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-dark-on-surface-variant">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Key Metric</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-dark-on-surface-variant">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Status</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-dark-outline-variant/30">
+                    <tr data-object-key="sgr-a" class="watchlist-row hover:bg-dark-surface-container-high/50 transition-colors duration-state-change cursor-pointer">
+                      <td class="px-gutter-md py-gutter-sm text-dark-on-surface">
+                        <span data-design-text-token="body-md" class="font-body text-body-md font-medium">Sagittarius A*</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm text-dark-on-surface tabular-nums">
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md">4.297e6 M☉</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-dark-secondary/15 border border-dark-secondary/40 text-dark-secondary">Confirmed</span>
+                      </td>
+                    </tr>
+                    <tr data-object-key="apophis" data-epistemic="predicted" class="watchlist-row hover:bg-dark-surface-container-high/50 transition-colors duration-state-change cursor-pointer">
+                      <td class="px-gutter-md py-gutter-sm text-dark-on-surface">
+                        <span data-design-text-token="body-md" class="font-body text-body-md font-medium">99942 Apophis</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm text-dark-on-surface tabular-nums">
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md">38,012 km</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-dark-tertiary/15 border border-dark-tertiary/40 text-dark-tertiary">Predicted</span>
+                      </td>
+                    </tr>
+                    <tr data-object-key="europa" class="watchlist-row hover:bg-dark-surface-container-high/50 transition-colors duration-state-change cursor-pointer">
+                      <td class="px-gutter-md py-gutter-sm text-dark-on-surface">
+                        <span data-design-text-token="body-md" class="font-body text-body-md font-medium">Europa Clipper</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm text-dark-on-surface tabular-nums">
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md">2.41 AU</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-dark-secondary/15 border border-dark-secondary/40 text-dark-secondary">Confirmed</span>
+                      </td>
+                    </tr>
+                    <tr data-object-key="k2-18b" data-epistemic="preliminary" class="watchlist-row hover:bg-dark-surface-container-high/50 transition-colors duration-state-change cursor-pointer">
+                      <td class="px-gutter-md py-gutter-sm text-dark-on-surface">
+                        <span data-design-text-token="body-md" class="font-body text-body-md font-medium">K2-18b</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm text-dark-on-surface tabular-nums">
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md">124 ly</span>
+                      </td>
+                      <td class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-preliminary-violet/15 border border-preliminary-violet/40 text-preliminary-violet">Preliminary</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+          </div>
+        </main>
+
+        <!-- Right Inspector Drawer -->
+        <aside id="inspector-drawer" aria-label="Object telemetry inspector" class="w-72 shrink-0 bg-dark-surface-container-low/75 backdrop-blur-xl border-l border-dark-outline-variant/40 p-gutter-md flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm pb-gutter-sm border-b border-dark-outline-variant/40">
+              <div>
+                <span class="font-label text-label-sm text-dark-on-surface-variant uppercase">Inspector</span>
+                <h2 id="insp-title" class="font-headline text-headline-md text-dark-on-surface">Sagittarius A*</h2>
+                <p id="insp-source" class="font-body text-body-sm text-dark-on-surface-variant">EHT Collaboration</p>
+              </div>
+              <span id="insp-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-secondary/15 border border-dark-secondary/40 text-dark-secondary font-label text-label-sm shrink-0">Confirmed</span>
+            </div>
+
+            <p id="insp-summary" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              Supermassive black hole at the dynamical center of the Milky Way. Direct 1.3 mm VLBI imaging confirms ring diameter of 51.8 ± 2.3 μas.
+            </p>
+
+            <!-- Telemetry Parameter Grid -->
+            <div class="rounded bg-dark-surface-container/80 border border-dark-outline-variant/40 p-gutter-sm flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-sm text-dark-on-surface-variant">Mass / Scale</span>
+                <span id="insp-m1" class="font-mono text-mono-md text-dark-on-surface tabular-nums">4.297 × 10⁶ M☉</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-sm text-dark-on-surface-variant">Distance</span>
+                <span id="insp-m2" class="font-mono text-mono-md text-dark-on-surface tabular-nums">8,277 pc</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-sm text-dark-on-surface-variant">Shadow Diameter</span>
+                <span id="insp-m3" class="font-mono text-mono-md text-dark-on-surface tabular-nums">51.8 μas</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-sm text-dark-on-surface-variant">Last Verified</span>
+                <span id="insp-m4" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">2026-12-05 06:14 UTC</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant/40">
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-dark-primary-container text-dark-on-primary-container hover:bg-dark-primary hover:text-dark-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Open in Black Holes</span>
+            </button>
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-dark-surface-container-high/80 backdrop-blur-md border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-highest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Export Ephemeris JSON</span>
+            </button>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var objects = {
+        'sgr-a': {
+          title: 'Sagittarius A*',
+          source: 'EHT Collaboration · Galactic Center',
+          badge: 'Confirmed',
+          badgeClass: 'bg-dark-secondary/15 border-dark-secondary/40 text-dark-secondary',
+          summary: 'Supermassive black hole at the dynamical center of the Milky Way. Direct 1.3 mm VLBI imaging confirms ring diameter of 51.8 ± 2.3 μas.',
+          m1: '4.297 × 10⁶ M☉',
+          m2: '8,277 pc',
+          m3: '51.8 μas',
+          m4: '2026-12-05 06:14 UTC'
+        },
+        'apophis': {
+          title: '99942 Apophis',
+          source: 'NASA CNEOS · Orbital Solution #218',
+          badge: 'Predicted',
+          badgeClass: 'bg-dark-tertiary/15 border-dark-tertiary/40 text-dark-tertiary',
+          summary: 'Potentially hazardous asteroid with well-constrained orbit. 2029-04-13 geocentric flyby at 38,012 km; zero Earth impact probability.',
+          m1: '340 m diameter',
+          m2: '38,012 km flyby',
+          m3: 'Torino 0',
+          m4: '2026-12-05 04:32 UTC'
+        },
+        'k2-18b': {
+          title: 'K2-18b',
+          source: 'arXiv astro-ph · JWST MIRI Preprint',
+          badge: 'Preliminary',
+          badgeClass: 'bg-preliminary-violet/15 border-preliminary-violet/40 text-preliminary-violet',
+          summary: 'Sub-Neptune exoplanet in Leo habitable zone. Preliminary spectral feature analysis awaiting independent peer-review confirmation.',
+          m1: '8.63 M⊕',
+          m2: '124 ly',
+          m3: '2.61 R⊕',
+          m4: '2026-12-05 01:50 UTC'
+        },
+        'europa': {
+          title: 'Europa Clipper',
+          source: 'NASA JPL · Deep Space Network',
+          badge: 'Confirmed',
+          badgeClass: 'bg-dark-secondary/15 border-dark-secondary/40 text-dark-secondary',
+          summary: 'Interplanetary cruise nominal following Mars gravity-assist trajectory. All nine science instruments powered in standby.',
+          m1: '2.41 AU from Sun',
+          m2: '34.2 km/s',
+          m3: 'Nominal DSN',
+          m4: '2026-12-05 07:10 UTC'
+        }
+      };
+
+      function selectObject(key) {
+        var d = objects[key];
+        if (!d) return;
+        document.getElementById('insp-title').textContent = d.title;
+        document.getElementById('insp-source').textContent = d.source;
+        var b = document.getElementById('insp-badge');
+        b.textContent = d.badge;
+        b.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border font-label text-label-sm shrink-0 ' + d.badgeClass;
+        document.getElementById('insp-summary').textContent = d.summary;
+        document.getElementById('insp-m1').textContent = d.m1;
+        document.getElementById('insp-m2').textContent = d.m2;
+        document.getElementById('insp-m3').textContent = d.m3;
+        document.getElementById('insp-m4').textContent = d.m4;
+      }
+
+      document.querySelectorAll('[data-object-key]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          selectObject(el.getAttribute('data-object-key'));
+        });
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectObject(el.getAttribute('data-object-key'));
+          }
+        });
+      });
+
+      var inspector = document.getElementById('inspector-drawer');
+      var toggleBtn = document.getElementById('toggle-inspector');
+      toggleBtn.addEventListener('click', function () {
+        var isHidden = inspector.classList.toggle('hidden');
+        toggleBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      var filterAll = document.getElementById('filter-all');
+      var filterConfirmed = document.getElementById('filter-confirmed');
+      function setEpistemicFilter(confirmedOnly) {
+        filterAll.setAttribute('aria-pressed', String(!confirmedOnly));
+        filterConfirmed.setAttribute('aria-pressed', String(confirmedOnly));
+        filterAll.className = confirmedOnly
+          ? 'px-gutter-sm py-gutter-xs rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change'
+          : 'px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm transition-colors duration-state-change';
+        filterConfirmed.className = confirmedOnly
+          ? 'px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm transition-colors duration-state-change'
+          : 'px-gutter-sm py-gutter-xs rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change';
+
+        document.querySelectorAll('[data-epistemic]').forEach(function (el) {
+          el.classList.toggle('opacity-30', confirmedOnly);
+        });
+        var band = document.getElementById('chart-confidence-band');
+        var pred = document.getElementById('chart-predicted-line');
+        var prelim = document.getElementById('chart-preliminary-dots');
+        if (band) band.style.opacity = confirmedOnly ? '0.1' : '1';
+        if (pred) pred.style.opacity = confirmedOnly ? '0.15' : '1';
+        if (prelim) prelim.style.opacity = confirmedOnly ? '0.15' : '1';
+      }
+
+      filterAll.addEventListener('click', function () { setEpistemicFilter(false); });
+      filterConfirmed.addEventListener('click', function () { setEpistemicFilter(true); });
+
+      document.addEventListener('keydown', function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          document.getElementById('global-search').focus();
+        }
+      });
+    })();
+  </script>
+
+
+
+</body></html>

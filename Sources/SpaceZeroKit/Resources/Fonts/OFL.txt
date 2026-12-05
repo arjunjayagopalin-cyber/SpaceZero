@@ -1,0 +1,4 @@
+The bundled Exo 2, Commissioner and Chivo Mono typefaces are licensed under the
+SIL Open Font License, Version 1.1. Full license: https://openfontlicense.org
+Exo 2 (c) The Exo 2 Project Authors. Commissioner (c) The Commissioner Project Authors.
+Chivo Mono (c) The Chivo Mono Project Authors. Files obtained from Fontsource.

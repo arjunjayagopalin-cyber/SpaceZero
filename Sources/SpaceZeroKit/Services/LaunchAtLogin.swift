@@ -7,7 +7,7 @@ import ServiceManagement
 /// pretending the setting worked.
 public enum LaunchAtLogin {
     public static var isSupported: Bool {
-        Bundle.main.bundleIdentifier != nil
+        Bundle.main.isAppBundle
     }
 
     public static var isEnabled: Bool {

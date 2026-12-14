@@ -108,7 +108,11 @@ struct SpaceZeroApp: App {
 
 final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
-        UNUserNotificationCenter.current().delegate = self
+        // UserNotifications raises an uncatchable exception in an unbundled
+        // process (`swift run`), so only wire the delegate inside a real bundle.
+        if Bundle.main.isAppBundle {
+            UNUserNotificationCenter.current().delegate = self
+        }
         NSApp.setActivationPolicy(.regular)
         if let logo = BrandAssets.logo {
             NSApp.applicationIconImage = logo

@@ -6,7 +6,7 @@ public actor NotificationService {
     public static let shared = NotificationService()
 
     public func requestAuthorization() async -> Bool {
-        guard Bundle.main.bundleIdentifier != nil else { return false }
+        guard Bundle.main.isAppBundle else { return false }
         do {
             return try await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])
         } catch {
@@ -15,13 +15,13 @@ public actor NotificationService {
     }
 
     public func isAuthorized() async -> Bool {
-        guard Bundle.main.bundleIdentifier != nil else { return false }
+        guard Bundle.main.isAppBundle else { return false }
         let settings = await UNUserNotificationCenter.current().notificationSettings()
         return settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional
     }
 
     public func post(title: String, body: String, identifier: String, domain: Domain = .general) async {
-        guard Bundle.main.bundleIdentifier != nil else { return }
+        guard Bundle.main.isAppBundle else { return }
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = String(body.prefix(240))

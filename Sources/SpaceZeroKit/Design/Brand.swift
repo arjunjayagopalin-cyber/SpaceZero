@@ -63,6 +63,9 @@ public enum Brand {
     public static let neoOrange = Color(hex: 0xE8965A)
     public static let researchIndigo = Color(hex: 0x8FA8FF)
 
+    // Glyphs — SF Symbols only; Apple ships no `rocket`, so launches share one token.
+    public static let launchSymbol = "location.north.fill"
+
     // Spacing — 8pt base grid.
     public enum Space {
         public static let xxs: CGFloat = 4

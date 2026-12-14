@@ -12,7 +12,7 @@ public struct MissionsView: View {
 
                 sectionHeader("Launch manifest", detail: "Live from Launch Library 2 · all times UTC", count: store.launches.count)
                 if store.launches.isEmpty {
-                    EmptyPanel(icon: "rocket", title: "Launch manifest standby", message: "The Space Devs feed returns upcoming orbital launches on the next sync.")
+                    EmptyPanel(icon: Brand.launchSymbol, title: "Launch manifest standby", message: "The Space Devs feed returns upcoming orbital launches on the next sync.")
                 } else {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: 10)], spacing: 10) {
                         ForEach(store.launches.prefix(10)) { launch in
@@ -59,7 +59,7 @@ public struct MissionsView: View {
         if let launch = store.nextLaunch {
             ZStack {
                 launchBackdrop
-                RemoteImage(url: launch.imageURL, placeholderIcon: "rocket", transparentPlaceholder: true)
+                RemoteImage(url: launch.imageURL, placeholderIcon: Brand.launchSymbol, transparentPlaceholder: true)
                     .opacity(0.72)
                 LinearGradient(
                     stops: [
@@ -77,7 +77,7 @@ public struct MissionsView: View {
                 HStack(alignment: .bottom) {
                     VStack(alignment: .leading, spacing: 7) {
                         HStack(spacing: 6) {
-                            Image(systemName: "rocket")
+                            Image(systemName: Brand.launchSymbol)
                                 .font(.system(size: 9, weight: .semibold))
                                 .foregroundStyle(Brand.primary)
                             Text("NEXT ORBITAL LAUNCH")
@@ -157,7 +157,7 @@ public struct MissionsView: View {
             .overlay(RoundedRectangle(cornerRadius: Brand.Radius.lg, style: .continuous).strokeBorder(Brand.outlineVariant.opacity(0.4), lineWidth: 1))
             .shadow(color: Color.black.opacity(0.22), radius: 10, y: 4)
         } else {
-            EmptyPanel(icon: "rocket", title: "No upcoming launch in the window", message: "Launch Library 2 returned no future orbital launch. The manifest refreshes with every sync.")
+            EmptyPanel(icon: Brand.launchSymbol, title: "No upcoming launch in the window", message: "Launch Library 2 returned no future orbital launch. The manifest refreshes with every sync.")
                 .frame(height: 180)
                 .frame(maxWidth: .infinity)
                 .background(RoundedRectangle(cornerRadius: Brand.Radius.lg).fill(Brand.surface.opacity(0.4)))
@@ -187,7 +187,7 @@ public struct MissionsView: View {
     private func launchCard(_ launch: Launch) -> some View {
         let item = launchItem(launch)
         return HStack(spacing: 10) {
-            RemoteImage(url: launch.imageURL, placeholderIcon: "rocket")
+            RemoteImage(url: launch.imageURL, placeholderIcon: Brand.launchSymbol)
                 .frame(width: 66, height: 66)
                 .clipShape(RoundedRectangle(cornerRadius: 9))
                 .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(Brand.outlineVariant.opacity(0.35), lineWidth: 0.8))

@@ -72,7 +72,7 @@ public struct OverviewView: View {
 
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 MetricTile(
-                    icon: "rocket",
+                    icon: Brand.launchSymbol,
                     label: "Next launch",
                     value: store.nextLaunch.map { SpaceFormat.countdown(to: $0.net, now: context.date) } ?? "—",
                     detail: store.nextLaunch.map { "\($0.provider) · \($0.pad)" } ?? "Launch data standby",

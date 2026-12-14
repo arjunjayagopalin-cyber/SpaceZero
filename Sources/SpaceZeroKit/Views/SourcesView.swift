@@ -203,12 +203,12 @@ public struct SourcesView: View {
         switch id {
         case .swpcKp, .swpcWind, .swpcScales, .swpcAlerts: return "sun.max"
         case .swpcXray: return "waveform.path.ecg"
-        case .swpcProton: return "radiation"
+        case .swpcProton: return "bolt"
         case .jplCad, .jplSentry: return "globe.americas"
         case .jplScout: return "magnifyingglass.circle"
         case .jplFireball: return "flame"
         case .jplSbdb: return "circle.dotted"
-        case .launchLibrary: return "rocket"
+        case .launchLibrary: return Brand.launchSymbol
         case .arxiv, .arxivBlackHole: return "doc.text"
         case .nasaNews, .esaNews, .esoNews, .snapi: return "newspaper"
         case .gracedb: return "waveform"

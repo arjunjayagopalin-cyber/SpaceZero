@@ -62,7 +62,7 @@ public struct WatchlistView: View {
                 epistemic: .confirmed
             )
             MetricTile(
-                icon: "rocket",
+                icon: Brand.launchSymbol,
                 label: "Missions",
                 value: "\(store.watchlist.filter { $0.kind == .mission }.count)",
                 detail: "launches and spacecraft",

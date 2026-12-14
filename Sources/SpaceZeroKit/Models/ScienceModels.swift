@@ -44,7 +44,7 @@ public enum AppSection: String, CaseIterable, Identifiable, Codable, Sendable {
         case .alerts: return "bell.badge.fill"
         case .blackHoles: return "circle.dotted"
         case .threats: return "exclamationmark.triangle.fill"
-        case .missions: return "rocket"
+        case .missions: return Brand.launchSymbol
         case .research: return "atom"
         case .watchlist: return "bookmark.fill"
         case .sources: return "antenna.radiowaves.left.and.right"
@@ -146,7 +146,7 @@ public enum Domain: String, CaseIterable, Identifiable, Codable, Sendable {
         case .solar: return "sun.max.fill"
         case .neo: return "globe.americas.fill"
         case .blackHole: return "circle.dotted"
-        case .mission: return "rocket"
+        case .mission: return Brand.launchSymbol
         case .research: return "atom"
         case .news: return "newspaper"
         case .general: return "sparkles"
@@ -994,7 +994,7 @@ public enum WatchKind: String, Codable, CaseIterable, Identifiable, Sendable {
     public var icon: String {
         switch self {
         case .object: return "circle.dotted"
-        case .mission: return "rocket"
+        case .mission: return Brand.launchSymbol
         case .paper: return "doc.text"
         case .blackHole: return "circle.circle"
         case .item: return "newspaper"

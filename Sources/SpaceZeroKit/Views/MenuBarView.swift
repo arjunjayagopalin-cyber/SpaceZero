@@ -154,7 +154,7 @@ public struct MenuBarView: View {
             activateWindow()
         } label: {
             HStack(spacing: 8) {
-                Image(systemName: "rocket")
+                Image(systemName: Brand.launchSymbol)
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(Brand.primary)
                     .frame(width: 22)

@@ -316,7 +316,7 @@ public extension SpaceZeroStore {
         return source.flatMap { statuses[$0]?.lastSuccess }
     }
 
-    func rebuildAlerts() {
+    func rebuildAlerts(now: Date = Date()) {
         let generated = Analysis.buildAlerts(
             kp: kp,
             flares: flares,
@@ -329,7 +329,8 @@ public extension SpaceZeroStore {
             protons: protons,
             gw: gwEvents,
             items: allItems,
-            topics: settings.watchTopics
+            topics: settings.watchTopics,
+            now: now
         )
         var seen: Set<String> = []
         var combined = (launchStatusAlerts + generated)

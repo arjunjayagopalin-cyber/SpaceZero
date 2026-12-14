@@ -275,9 +275,7 @@ final class AlertRuleTests: XCTestCase {
         let launch = Launch(
             id: "first-seen",
             name: "First-seen flight",
-            // rebuildAlerts() reads the wall clock, so anchor the NET to it.
-            // A fixed date here goes stale once the calendar passes it.
-            net: Date().addingTimeInterval(2 * 3600),
+            net: now.addingTimeInterval(12 * 3600),
             status: "Go",
             statusAbbrev: "Go",
             provider: "Test",
@@ -286,11 +284,11 @@ final class AlertRuleTests: XCTestCase {
             location: "Earth"
         )
         store.launches = [launch]
-        store.rebuildAlerts()
+        store.rebuildAlerts(now: now)
         guard let id = store.alerts.first?.id else { return XCTFail("launch alert missing") }
         let old = Date(timeIntervalSince1970: 1_700_000_000)
         store.alertFirstSeen[id] = old
-        store.rebuildAlerts()
+        store.rebuildAlerts(now: now)
         XCTAssertEqual(store.alerts.first(where: { $0.id == id })?.issued, old)
     }
 }

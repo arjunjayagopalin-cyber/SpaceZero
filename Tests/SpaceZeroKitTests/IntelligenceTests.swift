@@ -275,7 +275,9 @@ final class AlertRuleTests: XCTestCase {
         let launch = Launch(
             id: "first-seen",
             name: "First-seen flight",
-            net: now.addingTimeInterval(12 * 3600),
+            // rebuildAlerts() reads the wall clock, so anchor the NET to it.
+            // A fixed date here goes stale once the calendar passes it.
+            net: Date().addingTimeInterval(2 * 3600),
             status: "Go",
             statusAbbrev: "Go",
             provider: "Test",
